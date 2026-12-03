@@ -33,7 +33,7 @@ export const StudentCardModal: React.FC<StudentCardModalProps> = ({ student, onC
   if (!studentsToRender.length) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-md sm:p-6">
+    <div className="student-card-modal fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-md sm:p-6">
       <div className="relative my-auto flex max-h-[95vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-slate-700 bg-slate-900 shadow-2xl">
         <div className="no-print flex items-center justify-between gap-3 border-b border-slate-700 bg-slate-800 px-4 py-4 text-white sm:px-6">
           <div className="flex items-center gap-2.5">
@@ -62,54 +62,54 @@ export const StudentCardModal: React.FC<StudentCardModalProps> = ({ student, onC
 
         <div className="print-card-area flex flex-1 flex-col items-center gap-8 overflow-y-auto bg-slate-950 p-6 sm:p-8">
           {studentsToRender.map((st) => (
-            <article key={st.id} className="printable-card-container relative flex h-[86mm] w-[54mm] shrink-0 flex-col overflow-hidden rounded-[4mm] border border-emerald-700 bg-white text-slate-900 shadow-2xl">
-              <header className="flex items-center gap-2 border-b-2 border-amber-400 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 px-2 py-2 text-white">
+            <article key={st.id} className="printable-card-container student-card relative flex h-[86mm] w-[54mm] shrink-0 flex-col overflow-hidden border border-emerald-700 bg-white text-slate-900 shadow-2xl">
+              <header className="flex shrink-0 items-center gap-2 border-b-2 border-amber-400 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 px-2 py-2 text-white">
                 <SchoolLogo size={28} />
                 <div className="min-w-0 flex-1 text-center">
                   <div className="text-[5.5px] font-bold uppercase tracking-wide text-emerald-200">MAJELIS DIKDASMEN PDM KENDAL</div>
-                  <div class="text-[8px] font-black leading-tight">SMK MUHAMMADIYAH 3 WELERI</div>
+                  <div className="text-[8px] font-black leading-tight">SMK MUHAMMADIYAH 3 WELERI</div>
                   <div className="text-[5px] leading-tight text-emerald-100">Jl. Bahari No. 345 Weleri, Kab. Kendal</div>
                 </div>
               </header>
 
-              <div className="border-b border-emerald-100 bg-emerald-50 px-2 py-1 text-center">
+              <div className="shrink-0 border-b border-emerald-100 bg-emerald-50 px-2 py-1 text-center">
                 <div className="text-[7px] font-black uppercase tracking-wide text-emerald-900">Kartu Tanda Pelajar</div>
                 <div className="text-[5.5px] font-bold text-emerald-700">Presensi Gerbang • Berlaku S/D Lulus</div>
               </div>
 
-              <main className="flex min-h-0 flex-1 flex-col items-center px-3 pt-2">
-                <div className="h-[25mm] w-[20mm] shrink-0 overflow-hidden rounded border border-emerald-700 bg-slate-100">
+              <main className="student-card-main flex min-h-0 flex-1 flex-col items-center px-3 pt-2">
+                <div className="student-card-photo h-[23mm] w-[19mm] shrink-0 overflow-hidden rounded border border-emerald-700 bg-slate-100">
                   {st.photoUrl ? (
                     <img src={st.photoUrl} alt={st.name} className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center"><User className="h-8 w-8 text-slate-400" /></div>
                   )}
                 </div>
-                <div className="mt-1 text-center text-[5px] font-bold text-slate-500">{st.gender === 'L' ? 'LAKI-LAKI' : 'PEREMPUAN'}</div>
+                <div className="mt-1 shrink-0 text-center text-[5px] font-bold text-slate-500">{st.gender === 'L' ? 'LAKI-LAKI' : 'PEREMPUAN'}</div>
 
-                <div className="mt-1 w-full space-y-1 text-center leading-tight">
-                  <div><span className="block text-[5px] font-semibold uppercase text-slate-400">Nama Lengkap</span><span className="block break-words text-[8px] font-black text-slate-900">{st.name}</span></div>
+                <div className="mt-1 w-full shrink-0 space-y-[2px] text-center leading-tight">
+                  <div><span className="block text-[5px] font-semibold uppercase text-slate-400">Nama Lengkap</span><span className="block break-words text-[7.5px] font-black text-slate-900">{st.name}</span></div>
                   <div><span className="block text-[5px] font-semibold uppercase text-slate-400">NISN</span><span className="block font-mono text-[7px] font-black">{st.nisn}</span></div>
-                  <div><span className="block text-[5px] font-semibold uppercase text-slate-400">Kelas / Kompetensi</span><span className="block break-words text-[6px] font-bold text-emerald-800">{st.className} • {st.major}</span></div>
+                  <div><span className="block text-[5px] font-semibold uppercase text-slate-400">Kelas / Kompetensi</span><span className="block break-words text-[5.8px] font-bold text-emerald-800">{st.className} • {st.major}</span></div>
                   <div><span className="block text-[5px] font-semibold uppercase text-slate-400">WA Orang Tua / Wali</span><span className="block break-all font-mono text-[6px] text-slate-700">{st.parentPhone}</span></div>
                 </div>
 
-                <div className="mt-auto flex flex-col items-center pb-1">
-                  <div className="rounded-md border border-slate-200 bg-white p-[2.5mm]">
+                <div className="student-card-qr-area mt-auto flex shrink-0 flex-col items-center pb-1">
+                  <div className="student-card-qr rounded-md border border-slate-200 bg-white p-[1.5mm]">
                     <QRCodeSVG
                       id={`qr-code-svg-${st.id}`}
                       value={st.qrToken}
-                      size={90}
+                      size={72}
                       level="H"
                       marginSize={1}
                       includeMargin={true}
                     />
                   </div>
-                  <span className="mt-0.5 break-all text-center font-mono text-[5px] font-bold text-slate-600">{st.qrToken}</span>
+                  <span className="mt-0.5 max-w-[44mm] truncate text-center font-mono text-[5px] font-bold text-slate-600">{st.qrToken}</span>
                 </div>
               </main>
 
-              <footer className="border-t border-slate-200 bg-gradient-to-r from-slate-100 to-emerald-50 px-2 py-1 text-center text-[5px] font-semibold text-slate-600">SMK Muga 3 Weleri • Presensi Digital</footer>
+              <footer className="shrink-0 border-t border-slate-200 bg-gradient-to-r from-slate-100 to-emerald-50 px-2 py-1 text-center text-[5px] font-semibold text-slate-600">SMK Muga 3 Weleri • Presensi Digital</footer>
             </article>
           ))}
         </div>
