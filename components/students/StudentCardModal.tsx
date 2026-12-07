@@ -19,7 +19,7 @@ export const StudentCardModal: React.FC<StudentCardModalProps> = ({ student, onC
   const handleDownloadQr = (st: Student) => {
     const svg = document.getElementById(`qr-code-svg-${st.id}`);
     if (!svg) return;
-    const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' });
+    const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -63,8 +63,8 @@ export const StudentCardModal: React.FC<StudentCardModalProps> = ({ student, onC
         <div className="print-card-area flex flex-1 flex-col items-center gap-8 overflow-y-auto bg-slate-950 p-6 sm:p-8">
           {studentsToRender.map((st) => (
             <article key={st.id} className="printable-card-container student-card relative flex h-[86mm] w-[54mm] shrink-0 flex-col overflow-hidden border border-emerald-700 bg-white text-slate-900 shadow-2xl">
-              <header className="flex shrink-0 items-center gap-2 border-b-2 border-amber-400 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 px-2 py-2 text-white">
-                <SchoolLogo size={28} />
+              <header className="flex shrink-0 items-center gap-2 border-b-2 border-amber-400 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 px-2 py-1.5 text-white">
+                <SchoolLogo size={26} />
                 <div className="min-w-0 flex-1 text-center">
                   <div className="text-[5.5px] font-bold uppercase tracking-wide text-emerald-200">MAJELIS DIKDASMEN PDM KENDAL</div>
                   <div className="text-[8px] font-black leading-tight">SMK MUHAMMADIYAH 3 WELERI</div>
@@ -77,29 +77,29 @@ export const StudentCardModal: React.FC<StudentCardModalProps> = ({ student, onC
                 <div className="text-[5.5px] font-bold text-emerald-700">Presensi Gerbang • Berlaku S/D Lulus</div>
               </div>
 
-              <main className="student-card-main flex min-h-0 flex-1 flex-col items-center px-3 pt-2">
-                <div className="student-card-photo h-[23mm] w-[19mm] shrink-0 overflow-hidden rounded border border-emerald-700 bg-slate-100">
+              <main className="student-card-main flex min-h-0 flex-1 flex-col items-center px-3 pt-1.5">
+                <div className="student-card-photo h-[21mm] w-[18mm] shrink-0 overflow-hidden rounded border border-emerald-700 bg-slate-100">
                   {st.photoUrl ? (
                     <img src={st.photoUrl} alt={st.name} className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center"><User className="h-8 w-8 text-slate-400" /></div>
                   )}
                 </div>
-                <div className="mt-1 shrink-0 text-center text-[5px] font-bold text-slate-500">{st.gender === 'L' ? 'LAKI-LAKI' : 'PEREMPUAN'}</div>
+                <div className="mt-0.5 shrink-0 text-center text-[5px] font-bold text-slate-500">{st.gender === 'L' ? 'LAKI-LAKI' : 'PEREMPUAN'}</div>
 
-                <div className="mt-1 w-full shrink-0 space-y-[2px] text-center leading-tight">
+                <div className="mt-0.5 w-full shrink-0 space-y-[1px] text-center leading-tight">
                   <div><span className="block text-[5px] font-semibold uppercase text-slate-400">Nama Lengkap</span><span className="block break-words text-[7.5px] font-black text-slate-900">{st.name}</span></div>
                   <div><span className="block text-[5px] font-semibold uppercase text-slate-400">NISN</span><span className="block font-mono text-[7px] font-black">{st.nisn}</span></div>
                   <div><span className="block text-[5px] font-semibold uppercase text-slate-400">Kelas / Kompetensi</span><span className="block break-words text-[5.8px] font-bold text-emerald-800">{st.className} • {st.major}</span></div>
                   <div><span className="block text-[5px] font-semibold uppercase text-slate-400">WA Orang Tua / Wali</span><span className="block break-all font-mono text-[6px] text-slate-700">{st.parentPhone}</span></div>
                 </div>
 
-                <div className="student-card-qr-area mt-auto flex shrink-0 flex-col items-center pb-1">
-                  <div className="student-card-qr rounded-md border border-slate-200 bg-white p-[1.5mm]">
+                <div className="student-card-qr-area mt-auto flex shrink-0 flex-col items-center pb-0.5">
+                  <div className="student-card-qr flex items-center justify-center rounded-md border border-slate-200 bg-white p-[1mm]">
                     <QRCodeSVG
                       id={`qr-code-svg-${st.id}`}
                       value={st.qrToken}
-                      size={72}
+                      size={64}
                       level="H"
                       marginSize={1}
                       includeMargin={true}
@@ -109,7 +109,7 @@ export const StudentCardModal: React.FC<StudentCardModalProps> = ({ student, onC
                 </div>
               </main>
 
-              <footer className="shrink-0 border-t border-slate-200 bg-gradient-to-r from-slate-100 to-emerald-50 px-2 py-1 text-center text-[5px] font-semibold text-slate-600">SMK Muga 3 Weleri • Presensi Digital</footer>
+              <footer className="shrink-0 border-t border-slate-200 bg-gradient-to-r from-slate-100 to-emerald-50 px-2 py-0.5 text-center text-[5px] font-semibold text-slate-600">SMK Muga 3 Weleri • Presensi Digital</footer>
             </article>
           ))}
         </div>

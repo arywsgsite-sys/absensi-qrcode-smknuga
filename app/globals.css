@@ -80,8 +80,12 @@ html, body {
   }
 
   .student-card-photo {
-    width: 19mm !important;
-    height: 23mm !important;
+    width: 18mm !important;
+    height: 21mm !important;
+  }
+
+  .student-card-main {
+    overflow: hidden !important;
   }
 
   .student-card-qr-area {
@@ -91,8 +95,8 @@ html, body {
   .student-card-qr,
   .student-card-qr svg,
   .student-card-qr canvas {
-    width: 72px !important;
-    height: 72px !important;
+    width: 64px !important;
+    height: 64px !important;
   }
 
   .student-card-qr {
