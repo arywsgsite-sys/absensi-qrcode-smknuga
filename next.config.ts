@@ -3,7 +3,6 @@ import type {NextConfig} from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: 'export',
-  basePath: '/absensi-qrcode-smknuga',
   trailingSlash: true,
   eslint: {
     ignoreDuringBuilds: true,
