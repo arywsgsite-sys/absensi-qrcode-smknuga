@@ -12,11 +12,7 @@
   "dependencies": {
     "@google/genai": "^2.4.0",
     "@hookform/resolvers": "^5.2.1",
-<<<<<<< Updated upstream
-    "@supabase/supabase-js": "^2.0.0",
-=======
     "@supabase/supabase-js": "^2.120.0",
->>>>>>> Stashed changes
     "@types/canvas-confetti": "^1.9.0",
     "autoprefixer": "^10.4.21",
     "canvas-confetti": "^1.9.4",
